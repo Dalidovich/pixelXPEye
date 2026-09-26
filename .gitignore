@@ -1,0 +1,17 @@
+bin/
+obj/
+.vs/
+.vscode/
+.idea/
+*.user
+*.suo
+*.rsuser
+*.userprefs
+
+settings.json
+crash.log
+runtime/
+
+Thumbs.db
+Desktop.ini
+.DS_Store

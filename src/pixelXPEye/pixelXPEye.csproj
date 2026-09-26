@@ -1,0 +1,44 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+  <PropertyGroup>
+    <OutputType>WinExe</OutputType>
+    <TargetFramework>net9.0</TargetFramework>
+    <LangVersion>13.0</LangVersion>
+    <Nullable>enable</Nullable>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <RuntimeIdentifier>win-x64</RuntimeIdentifier>
+    <AssemblyName>pixelXPEye</AssemblyName>
+    <RootNamespace>pixelXPEye</RootNamespace>
+    <ApplicationManifest>App\app.manifest</ApplicationManifest>
+    <ApplicationIcon>Assets\pixelXPEye.ico</ApplicationIcon>
+    <SelfContained>true</SelfContained>
+    <PublishSingleFile>true</PublishSingleFile>
+    <IncludeNativeLibrariesForSelfExtract>false</IncludeNativeLibrariesForSelfExtract>
+    <IncludeAllContentForSelfExtract>false</IncludeAllContentForSelfExtract>
+    <EnableCompressionInSingleFile>true</EnableCompressionInSingleFile>
+    <PublishTrimmed>false</PublishTrimmed>
+    <PublishReadyToRun>false</PublishReadyToRun>
+    <SatelliteResourceLanguages>en</SatelliteResourceLanguages>
+    <GenerateDocumentationFile>false</GenerateDocumentationFile>
+  </PropertyGroup>
+
+  <PropertyGroup Condition="'$(Configuration)' == 'Release'">
+    <DebugType>none</DebugType>
+    <DebugSymbols>false</DebugSymbols>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <PackageReference Include="SFML.Graphics" Version="2.6.1" />
+    <PackageReference Include="SFML.Window" Version="2.6.1" />
+    <PackageReference Include="SFML.System" Version="2.6.1" />
+    <PackageReference Include="CSFML" Version="2.6.1" GeneratePathProperty="true" ExcludeAssets="all" PrivateAssets="all" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <EmbeddedResource Include="$(PkgCSFML)\runtimes\win-x64\native\csfml-system.dll" LogicalName="pixelXPEye.Runtime.csfml-system.dll" Visible="false" />
+    <EmbeddedResource Include="$(PkgCSFML)\runtimes\win-x64\native\csfml-window.dll" LogicalName="pixelXPEye.Runtime.csfml-window.dll" Visible="false" />
+    <EmbeddedResource Include="$(PkgCSFML)\runtimes\win-x64\native\csfml-graphics.dll" LogicalName="pixelXPEye.Runtime.csfml-graphics.dll" Visible="false" />
+    <EmbeddedResource Include="Assets\pixelXPEye.ico" LogicalName="pixelXPEye.Assets.pixelXPEye.ico" />
+  </ItemGroup>
+
+</Project>
